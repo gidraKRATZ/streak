@@ -1,0 +1,22 @@
+name: streak
+on:
+  schedule:
+    - cron: "17 14 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "gidraKRATZ"
+          git config user.email "saidislom20042018@gmail.com"
+          if [ $((RANDOM % 100)) -lt 70 ]; then
+            n=$((RANDOM % 5 + 1))
+            for i in $(seq $n); do
+              git commit --allow-empty -m "update $(date -u +%FT%TZ) $i"
+            done
+            git push
+          fi
